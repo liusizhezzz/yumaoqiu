@@ -1,0 +1,35 @@
+[project]
+name = "badminton-highlight-editor"
+version = "0.1.0"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "fastapi>=0.115,<1",
+    "httpx>=0.28,<1",
+    "numpy>=2,<3",
+    "opencv-python-headless>=4.10,<5",
+    "pydantic>=2.10,<3",
+    "python-multipart>=0.0.20,<1",
+    "scipy>=1.14,<2",
+    "uvicorn>=0.34,<1",
+]
+
+[project.optional-dependencies]
+ml = ["torch>=2.5,<3", "ultralytics>=8.3,<9"]
+dev = ["pytest>=8.3,<9", "pytest-cov>=6,<7", "ruff>=0.9,<1"]
+
+[project.scripts]
+badminton-highlight = "badminton_highlight.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/badminton_highlight"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+filterwarnings = [
+    'ignore:Using `httpx` with `starlette\.testclient` is deprecated; install `httpx2` instead\.:Warning:fastapi\.testclient',
+]
